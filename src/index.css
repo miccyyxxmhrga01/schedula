@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light only;
+  --bg-white: #FFFFFF;
+  --bg-subtle: #F7F8FA;
+  --bg-muted: #F1F3F6;
+  --ink-primary: #0F1117;
+  --ink-secondary: #5B6270;
+  --ink-muted: #8E95A3;
+  --solar: #FF6B1A;
+  --solar-soft: #FF8C3B;
+  --solar-tint: #FFF3EB;
+  --border-subtle: rgba(15, 17, 23, 0.08);
+  --border-warm: rgba(255, 107, 26, 0.24);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--bg-white);
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* REDSUN-inspired Solar Lighting Effects adapted strictly for pure white surfaces */
+.solar-cta {
+  background: #FF6B1A;
+  color: #FFFFFF;
+  box-shadow:
+    0 8px 24px -4px rgba(255, 107, 26, 0.36),
+    0 2px 6px -1px rgba(255, 107, 26, 0.22);
+  transition: transform 140ms var(--ease-out), box-shadow 200ms var(--ease-out), background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .solar-cta:hover {
+    background: #F45E0C;
+    transform: translateY(-1px);
+    box-shadow:
+      0 12px 30px -4px rgba(255, 107, 26, 0.45),
+      0 4px 10px -2px rgba(255, 107, 26, 0.28);
+  }
+}
+
+.solar-cta:active {
+  transform: scale(0.97);
+}
+
+/* Cursor-reactive Spotlight Card (Pure White Surface + Warm Solar Halo) */
+.spotlight-card {
+  position: relative;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 220ms ease, box-shadow 240ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 107, 26, 0.085),
+    rgba(255, 140, 59, 0.03) 42%,
+    transparent 72%
+  );
+  transition: opacity 240ms ease;
+}
+
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 107, 26, 0.48),
+    transparent 68%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before,
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+  .spotlight-card:hover {
+    box-shadow: 0 16px 40px -14px rgba(15, 17, 23, 0.07), 0 8px 24px -10px rgba(255, 107, 26, 0.14);
+  }
+}
+
+/* Signature Downward Volumetric Amber Light Beam (Bento Create/Auto-Schedule Card) */
+.solar-beam-cone {
+  background: conic-gradient(
+    from 162deg at 50% -10%,
+    rgba(255, 107, 26, 0) 0deg,
+    rgba(255, 107, 26, 0.14) 18deg,
+    rgba(255, 140, 59, 0.22) 24deg,
+    rgba(255, 107, 26, 0.12) 30deg,
+    rgba(255, 107, 26, 0) 44deg
+  );
+}
+
+/* Bottom Solar Underglow (CTA Banner Card) */
+.solar-underglow {
+  box-shadow:
+    0 28px 68px -18px rgba(255, 107, 26, 0.34),
+    0 10px 26px -10px rgba(255, 140, 59, 0.18),
+    0 4px 20px -6px rgba(15, 17, 23, 0.05);
+}
+
+/* Solar Horizon subtle breathing pulse */
+@keyframes solar-horizon-breathe {
+  0%, 100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-solar-horizon {
+  animation: solar-horizon-breathe 5.4s var(--ease-in-out) infinite;
+}
+
+/* Concentric Shield Rings animation */
+@keyframes solar-ring-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.animate-solar-ring {
+  animation: solar-ring-pulse 4.6s var(--ease-in-out) infinite;
+}
+
+.animate-solar-ring-slow {
+  animation: solar-ring-pulse 6.2s var(--ease-in-out) infinite reverse;
+}
+
+/* Subtle clean scrollbar inside internal app panels only */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 17, 23, 0.14);
+  border-radius: 9999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 107, 26, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-solar-horizon,
+  .animate-solar-ring,
+  .animate-solar-ring-slow {
+    animation: none;
+  }
+  .solar-cta,
+  .spotlight-card {
+    transition: opacity 150ms ease, border-color 150ms ease;
+    transform: none !important;
+  }
+}
